@@ -65,10 +65,11 @@ input:focus,select:focus{border-color:var(--gold)}
       <label for="category">PRODUCT CATEGORY</label>
       <select id="category">
         <option value="">Select category</option>
-        <option>Bangles</option>
-        <option>Bridal Collection</option>
-        <option>Necklace</option>
-        <option>Rings</option>
+<option>Chocolate Gift &amp; Souvenir Collection</option>
+<option>Classic Homemade Chocolates</option>
+<option>Flavoured &amp; Gourmet Chocolates</option>
+<option>Nuts &amp; Dry Fruit Chocolates</option>
+<option>Premium &amp; Luxury Chocolates</option>
       </select>
 
       <div class="drop" id="drop">
@@ -85,10 +86,12 @@ input:focus,select:focus{border-color:var(--gold)}
       <div class="info">
         <b>Automatic Drive Routing</b><br>
         Select a category and every uploaded image is sent to its matching Google Drive folder.<br><br>
-        <b>Bangles</b> → Bangles folder<br>
-        <b>Bridal Collection</b> → Bridal Collection folder<br>
-        <b>Necklace</b> → Necklace folder<br>
-        <b>Rings</b> → Rings folder
+        <b>Chocolate Gift &amp; Souvenir Collection</b> → Chocolate Gift &amp; Souvenir Collection folder<br>
+<b>Classic Homemade Chocolates</b> → Classic Homemade Chocolates folder<br>
+<b>Flavoured &amp; Gourmet Chocolates</b> → Flavoured &amp; Gourmet Chocolates folder<br>
+<b>Nuts &amp; Dry Fruit Chocolates</b> → Nuts &amp; Dry Fruit Chocolates folder<br>
+<b>Premium &amp; Luxury Chocolates</b> → Premium &amp; Luxury Chocolates folder
+        
       </div>
 
       <div class="actions">
@@ -135,14 +138,15 @@ const VIDEO_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy00k2Wy
 const AR_VIDEO_FOLDER_ID = "1jRyVReP4cq7yk1VqwdFCMt0w4on4S77Q";
 
 const FOLDERS = {
-  "Bangles": "1loeb_40A3eOjzB2PnY24MXsxKFsE06L-",
-  "Bridal Collection": "1RQJWVfvRpvcQw_DdhWxZKB18-GzKoD3B",
-  "Necklace": "1Zmg8bnpmOChwqwrVWFeBCvXxOEQihC3Q",
-  "Rings": "1Xz92BSq1jtdxJyiKO5o7lzx0bepnDQzz"
+  "Chocolate Gift & Souvenir Collection": "17ySewgdqCobAmmA2GJQr26dTOZ2_i_QP",
+  "Classic Homemade Chocolates": "1MNyNI74BCiWLIYlLa47_rdNOk9VyPAv6",
+  "Flavoured & Gourmet Chocolates": "1W3asJarlw4jzVYxiHH3572tR34qqZrrl",
+  "Nuts & Dry Fruit Chocolates": "1nKxR0fYLYx7_NE068EbglJLVyOJ6Uc4L",
+  "Premium & Luxury Chocolates": "1Dmdcl3emFUjStD4-fQczCHly_SXxnI46"
 };
 
 // ====================================================
-// 2. PRODUCT IMAGE GALLERY MANAGEMENT
+// 2. PRODUCT IMAGE GALLERY MANAGEMENT 1
 // ====================================================
 const drop = document.getElementById("drop");
 const filesEl = document.getElementById("files");
