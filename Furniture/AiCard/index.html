@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>JEWELS-AI | Live Drive AR</title>
+  <title>CHOCO-AI | Live Drive AR</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,7 +241,7 @@
     }
     #catalogSheet.open .hero h1 { animation: titleShine 2.4s ease-out 0.4s 1; }
     @keyframes titleShine { 0% { background-position: 200% center; } 100% { background-position: 0% center; } }
-    .hero p { max-width: 520px; margin: 0 auto 26px; color: var(--cream-dim); font-size: 15px; line-height: 1.7; }
+    .hero p { max-width: 560px; margin: 0 auto 26px; color: var(--cream-dim); font-size: 15px; line-height: 1.7; }
     .hero-cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .btn-gold {
       padding: 13px 28px; border-radius: 999px; border: none; cursor: pointer;
@@ -281,7 +281,7 @@
       padding: 9px 18px; border-radius: 999px; background: var(--glass);
       border: 1px solid var(--glass-border); color: var(--cream); font-family: 'Manrope', sans-serif;
       font-size: 12px; letter-spacing: 1px; white-space: nowrap; cursor: pointer;
-      transition: all 0.2s ease; text-transform: capitalize;
+      transition: all 0.2s ease;
     }
     .category-chip .count { opacity: .6; margin-left: 6px; font-size: 11px; }
     .category-chip:hover { border-color: var(--gold); }
@@ -322,7 +322,8 @@
       position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px; border-radius: 999px;
       background: rgba(19,8,33,0.72); border: 1px solid var(--glass-border);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-soft);
+      font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-soft);
+      max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
     .card-body .name {
@@ -383,7 +384,7 @@
     .modal-img { background: rgba(255,255,255,0.03); aspect-ratio: 1; }
     .modal-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .modal-info { padding: 26px 24px 30px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
-    .modal-info .cat { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+    .modal-info .cat { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
     .modal-info h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; text-transform: capitalize; line-height: 1.1; }
     .modal-info p { margin: 0; color: var(--cream-dim); font-size: 14px; line-height: 1.7; }
     .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
@@ -447,7 +448,7 @@
     <div id="loader">Initializing<span>Camera &amp; AR</span></div>
   </div>
 
-  <div id="brandMark">JEWELS·AI</div>
+  <div id="brandMark">CHOCO·AI</div>
 
   <div id="scanHint">
     <div class="corner tl"></div><div class="corner tr"></div>
@@ -469,7 +470,7 @@
       <!-- Navbar -->
       <header class="site-nav">
         <div class="container nav-inner">
-          <div class="nav-logo">JEWELS·AI</div>
+          <div class="nav-logo">CHOCO·AI</div>
           <nav class="nav-links">
             <a data-scroll="top">Home</a>
             <a data-scroll="collection">Collection</a>
@@ -479,30 +480,30 @@
           <div class="nav-spacer"></div>
           <div class="nav-search">
             <span class="search-icon">🔍</span>
-            <input type="search" id="searchInput" placeholder="Search jewellery…" autocomplete="off" />
+            <input type="search" id="searchInput" placeholder="Search chocolates…" autocomplete="off" />
           </div>
           <button class="close-btn" id="closeCatalogBtn" aria-label="Close catalog">✕ <span>Close</span></button>
         </div>
         <div class="mobile-search">
           <span class="search-icon">🔍</span>
-          <input type="search" id="searchInputMobile" placeholder="Search jewellery…" autocomplete="off" />
+          <input type="search" id="searchInputMobile" placeholder="Search chocolates…" autocomplete="off" />
         </div>
       </header>
 
       <!-- Hero -->
       <section class="hero" id="catTop">
         <div class="container">
-          <div class="eyebrow">Fine Jewellery · Handcrafted</div>
+          <div class="eyebrow">Artisanal Chocolates · Handcrafted</div>
           <h1>The Collection</h1>
           <p>Chocolate Gift &amp; Souvenir Collection, Classic Homemade Chocolates, Flavoured &amp; Gourmet Chocolates, Nuts &amp; Dry Fruit Chocolates, and Premium &amp; Luxury Chocolates — explore our latest creations, updated live.</p>
           <div class="hero-cta">
             <button class="btn-gold" id="heroBrowse">Browse Collection</button>
-            <button class="btn-ghost" id="heroBridal">Bridal Edit</button>
+            <button class="btn-ghost" id="heroLuxury">Luxury Edit</button>
           </div>
           <div class="hero-stats">
-            <div class="stat"><b id="statTotal">—</b><span>Designs</span></div>
-            <div class="stat"><b>4</b><span>Categories</span></div>
-            <div class="stat"><b>AR</b><span>Try &amp; View</span></div>
+            <div class="stat"><b id="statTotal">—</b><span>Products</span></div>
+            <div class="stat"><b>5</b><span>Categories</span></div>
+            <div class="stat"><b>AR</b><span>Live View</span></div>
           </div>
         </div>
       </section>
@@ -511,7 +512,7 @@
       <section id="catCollection">
         <div class="container">
           <div class="section-head">
-            <h2 class="section-title"><small>Our Pieces</small>Shop the Collection</h2>
+            <h2 class="section-title"><small>Our Creations</small>Shop the Collection</h2>
           </div>
         </div>
 
@@ -519,11 +520,11 @@
           <div class="container toolbar-inner">
             <div class="category-scroll" id="categoryTabs">
               <button class="category-chip active" data-cat="all">All<span class="count" id="cnt-all"></span></button>
-             <button class="category-chip" data-cat="gift-souvenir">Chocolate Gift &amp; Souvenir Collection<span class="count" id="cnt-gift-souvenir"></span></button>
-<button class="category-chip" data-cat="classic-homemade">Classic Homemade Chocolates<span class="count" id="cnt-classic-homemade"></span></button>
-<button class="category-chip" data-cat="flavoured-gourmet">Flavoured &amp; Gourmet Chocolates<span class="count" id="cnt-flavoured-gourmet"></span></button>
-<button class="category-chip" data-cat="nuts-dry-fruit">Nuts &amp; Dry Fruit Chocolates<span class="count" id="cnt-nuts-dry-fruit"></span></button>
-<button class="category-chip" data-cat="premium-luxury">Premium &amp; Luxury Chocolates<span class="count" id="cnt-premium-luxury"></span></button>
+              <button class="category-chip" data-cat="gift-souvenir">Chocolate Gift &amp; Souvenir Collection<span class="count" id="cnt-gift-souvenir"></span></button>
+              <button class="category-chip" data-cat="classic-homemade">Classic Homemade Chocolates<span class="count" id="cnt-classic-homemade"></span></button>
+              <button class="category-chip" data-cat="flavoured-gourmet">Flavoured &amp; Gourmet Chocolates<span class="count" id="cnt-flavoured-gourmet"></span></button>
+              <button class="category-chip" data-cat="nuts-dry-fruit">Nuts &amp; Dry Fruit Chocolates<span class="count" id="cnt-nuts-dry-fruit"></span></button>
+              <button class="category-chip" data-cat="premium-luxury">Premium &amp; Luxury Chocolates<span class="count" id="cnt-premium-luxury"></span></button>
             </div>
             <label class="sort-wrap">Sort
               <select id="sortSelect">
@@ -544,8 +545,8 @@
       <!-- Promise -->
       <section class="promise" id="catPromise">
         <div class="container promise-grid">
-          <div class="promise-item"><div class="ic">💎</div><h4>Certified Quality</h4><p>Every piece is crafted with care and verified for purity.</p></div>
-          <div class="promise-item"><div class="ic">✨</div><h4>Exclusive Designs</h4><p>Contemporary and traditional styles you won't find elsewhere.</p></div>
+          <div class="promise-item"><div class="ic">🍫</div><h4>Handcrafted Quality</h4><p>Every batch is freshly made with finest cocoa and premium ingredients.</p></div>
+          <div class="promise-item"><div class="ic">✨</div><h4>Exclusive Flavours</h4><p>Classic homemade favorites and luxury gourmet creations in one place.</p></div>
           <div class="promise-item"><div class="ic">📱</div><h4>AR Experience</h4><p>Scan the drive card to see our latest showcase come alive.</p></div>
         </div>
       </section>
@@ -553,15 +554,15 @@
       <!-- Footer -->
       <footer class="site-footer" id="catContact">
         <div class="container">
-          <div class="logo">JEWELS·AI</div>
+          <div class="logo">CHOCO·AI</div>
           <div class="footer-links">
-          <a data-cat-link="gift-souvenir">Chocolate Gift &amp; Souvenir Collection</a>
-<a data-cat-link="classic-homemade">Classic Homemade Chocolates</a>
-<a data-cat-link="flavoured-gourmet">Flavoured &amp; Gourmet Chocolates</a>
-<a data-cat-link="nuts-dry-fruit">Nuts &amp; Dry Fruit Chocolates</a>
-<a data-cat-link="premium-luxury">Premium &amp; Luxury Chocolates</a>
+            <a data-cat-link="gift-souvenir">Chocolate Gift &amp; Souvenir Collection</a>
+            <a data-cat-link="classic-homemade">Classic Homemade Chocolates</a>
+            <a data-cat-link="flavoured-gourmet">Flavoured &amp; Gourmet Chocolates</a>
+            <a data-cat-link="nuts-dry-fruit">Nuts &amp; Dry Fruit Chocolates</a>
+            <a data-cat-link="premium-luxury">Premium &amp; Luxury Chocolates</a>
           </div>
-          <p>© <span id="yr"></span> JEWELS·AI · All rights reserved</p>
+          <p>© <span id="yr"></span> CHOCO·AI · All rights reserved</p>
         </div>
       </footer>
     </div>
@@ -575,7 +576,7 @@
       <div class="modal-info">
         <div class="cat" id="modalCat"></div>
         <h2 id="modalName"></h2>
-        <p>A beautifully crafted piece from our collection. Visit the store or contact us to enquire about availability, customisation and pricing.</p>
+        <p>A handcrafted creation from our collection. Visit the store or contact us to enquire about availability, gift boxes, and pricing.</p>
         <div class="modal-actions">
           <button class="btn-gold" id="modalEnquire">Enquire Now</button>
           <button class="btn-ghost" id="modalBack">Keep Browsing</button>
@@ -619,12 +620,20 @@
     const WHATSAPP_NUMBER = "";
 
     const CATALOG_FOLDERS = {
-  "Chocolate Gift & Souvenir Collection": "1FVsUWaW0JHmM6hW5YQwS2g-efzv1OzUH",
-  "Classic Homemade Chocolates": "1D0CC50JLqMFF3K1GqxO1566hfTqILHYJ",
-  "Flavoured & Gourmet Chocolates": "1VD_-biePwzVF7VS6_cAWMxwH2-R6Qzhp",
-  "Nuts & Dry Fruit Chocolates": "1LGQJyx59AI2RA1KYQZhhy---HAjsZdNt",
-  "Premium & Luxury Chocolates": "1-b6zeuiYMLCJI74v4Edq1ScHd5qPBIWG"
-};
+      "gift-souvenir": "1FVsUWaW0JHmM6hW5YQwS2g-efzv1OzUH",
+      "classic-homemade": "1D0CC50JLqMFF3K1GqxO1566hfTqILHYJ",
+      "flavoured-gourmet": "1VD_-biePwzVF7VS6_cAWMxwH2-R6Qzhp",
+      "nuts-dry-fruit": "1LGQJyx59AI2RA1KYQZhhy---HAjsZdNt",
+      "premium-luxury": "1-b6zeuiYMLCJI74v4Edq1ScHd5qPBIWG"
+    };
+
+    const CATEGORY_LABELS = {
+      "gift-souvenir": "Chocolate Gift & Souvenir Collection",
+      "classic-homemade": "Classic Homemade Chocolates",
+      "flavoured-gourmet": "Flavoured & Gourmet Chocolates",
+      "nuts-dry-fruit": "Nuts & Dry Fruit Chocolates",
+      "premium-luxury": "Premium & Luxury Chocolates"
+    };
 
     let CATALOG_ITEMS = [];
 
@@ -652,7 +661,7 @@
     ====================================================== */
     async function fetchDriveCatalog() {
       const items = [];
-      const fetchPromises = Object.entries(CATALOG_FOLDERS).map(async ([catName, folderId]) => {
+      const fetchPromises = Object.entries(CATALOG_FOLDERS).map(async ([catSlug, folderId]) => {
         try {
           const query = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed=false`);
           const url = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name)&pageSize=30&key=${API_KEY}`;
@@ -665,14 +674,15 @@
               items.push({
                 id: file.id,
                 name: cleanTitle,
-                category: catName,
+                category: catSlug,
+                categoryLabel: CATEGORY_LABELS[catSlug] || catSlug,
                 img: `https://drive.google.com/thumbnail?id=${file.id}&sz=w800`,
                 imgLarge: `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`
               });
             });
           }
         } catch (err) {
-          console.error(`Error loading category: ${catName}`, err);
+          console.error(`Error loading category: ${catSlug}`, err);
         }
       });
 
@@ -793,8 +803,17 @@
       }
 
       function updateCounts() {
-       const counts = { all: CATALOG_ITEMS.length, 'gift-souvenir': 0, 'classic-homemade': 0, 'flavoured-gourmet': 0, 'nuts-dry-fruit': 0, 'premium-luxury': 0 };
-        CATALOG_ITEMS.forEach(i => { if (counts[i.category] !== undefined) counts[i.category]++; });
+        const counts = {
+          all: CATALOG_ITEMS.length,
+          "gift-souvenir": 0,
+          "classic-homemade": 0,
+          "flavoured-gourmet": 0,
+          "nuts-dry-fruit": 0,
+          "premium-luxury": 0
+        };
+        CATALOG_ITEMS.forEach(i => {
+          if (counts[i.category] !== undefined) counts[i.category]++;
+        });
         Object.entries(counts).forEach(([k, v]) => {
           const el = document.querySelector("#cnt-" + k);
           if (el) el.textContent = v;
@@ -806,7 +825,10 @@
         let list = activeCat === "all" ? [...CATALOG_ITEMS] : CATALOG_ITEMS.filter(i => i.category === activeCat);
         if (searchTerm) {
           const q = searchTerm.toLowerCase();
-          list = list.filter(i => i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+          list = list.filter(i =>
+            i.name.toLowerCase().includes(q) ||
+            i.categoryLabel.toLowerCase().includes(q)
+          );
         }
         if (sortMode === "az") list.sort((a, b) => a.name.localeCompare(b.name));
         if (sortMode === "za") list.sort((a, b) => b.name.localeCompare(a.name));
@@ -817,11 +839,11 @@
         const items = getVisibleItems();
         catalogList.innerHTML = "";
         resultLine.textContent = items.length
-          ? `Showing ${items.length} piece${items.length === 1 ? "" : "s"}`
+          ? `Showing ${items.length} product${items.length === 1 ? "" : "s"}`
           : "";
 
         if (items.length === 0) {
-          catalogList.innerHTML = `<div class="catalog-empty">No pieces found. Try a different search or category.</div>`;
+          catalogList.innerHTML = `<div class="catalog-empty">No products found. Try a different search or category.</div>`;
           return;
         }
 
@@ -831,7 +853,7 @@
           card.style.animationDelay = Math.min(i * 45, 450) + "ms";
           card.innerHTML = `
             <div class="thumb-wrap">
-              <span class="badge">${escapeHTML(item.category)}</span>
+              <span class="badge">${escapeHTML(item.categoryLabel)}</span>
               <img src="${item.img}" alt="${escapeHTML(item.name)}" loading="lazy" referrerpolicy="no-referrer" />
             </div>
             <div class="card-body">
@@ -861,7 +883,7 @@
         modalImg.src = item.imgLarge;
         modalImg.alt = item.name;
         modalName.textContent = item.name;
-        modalCat.textContent = item.category;
+        modalCat.textContent = item.categoryLabel;
         productModal.classList.add("show");
         productModal.setAttribute("aria-hidden", "false");
       }
@@ -874,7 +896,7 @@
       productModal.addEventListener("click", (e) => { if (e.target === productModal) closeProduct(); });
       document.querySelector("#modalEnquire").addEventListener("click", () => {
         if (WHATSAPP_NUMBER && currentProduct) {
-          const msg = encodeURIComponent(`Hi, I'm interested in "${currentProduct.name}" (${currentProduct.category}).`);
+          const msg = encodeURIComponent(`Hi, I'm interested in "${currentProduct.name}" (${currentProduct.categoryLabel}).`);
           window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
         } else {
           closeProduct();
@@ -893,7 +915,7 @@
         a.addEventListener("click", () => setCategory(a.dataset.catLink, true));
       });
       document.querySelector("#heroBrowse").addEventListener("click", () => scrollToSection("catCollection"));
-      document.querySelector("#heroBridal").addEventListener("click", () => setCategory("bridal", true));
+      document.querySelector("#heroLuxury").addEventListener("click", () => setCategory("premium-luxury", true));
 
       categoryTabs.forEach(chip => chip.addEventListener("click", () => setCategory(chip.dataset.cat, false)));
 
@@ -927,16 +949,14 @@
         return sceneEl.systems && sceneEl.systems["mindar-image-system"];
       }
 
-      // Fully release the camera (MindAR stop() ends every camera track)
       async function pauseCamera() {
         stopRawCameraFeed();
         if (arBusy || !arRunning) return;
         const arSystem = getArSystem();
-        if (!arSystem || !arSystem.video) return; // AR not started yet
+        if (!arSystem || !arSystem.video) return;
         arBusy = true;
         try {
           arSystem.stop();
-          // Safety net: make sure no camera track is left running
           document.querySelectorAll("video").forEach(v => {
             const s = v.srcObject;
             if (s && s.getTracks) s.getTracks().forEach(t => t.stop());
@@ -948,7 +968,6 @@
         arBusy = false;
       }
 
-      // Re-open the camera and restart AR tracking
       async function resumeCamera() {
         if (arBusy || arRunning) return;
         const arSystem = getArSystem();
