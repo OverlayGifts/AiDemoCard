@@ -181,6 +181,8 @@ footer p{font-size:12px;letter-spacing:2px;color:var(--mute);margin:0}
 .mf h2{margin:0;font-family:var(--serif);font-weight:300;font-size:42px;line-height:1.05;text-transform:capitalize}
 .mf p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.65;color:var(--mute);max-width:360px}
 .ma{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.ma .btn{display:inline-block;text-decoration:none;text-align:center}
+@media(max-width:600px){.ma{flex-direction:column;width:100%}.ma .btn{width:100%}}
 .mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border:1px solid var(--gold);background:rgba(26,14,11,.8);color:var(--gold-hi);font-size:16px;cursor:pointer}
 
 #toast{position:fixed;left:50%;bottom:max(90px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%) translateY(14px);z-index:99998;padding:11px 24px;background:rgba(26,14,11,.94);border:1px solid var(--gold);color:var(--gold-hi);font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:0;pointer-events:none;transition:.3s}
@@ -299,8 +301,8 @@ footer p{font-size:12px;letter-spacing:2px;color:var(--mute);margin:0}
       <div class="orn"><b></b></div>
       <div class="c" id="modalCat"></div>
       <h2 id="modalName"></h2>
-      <p>Handcrafted in our kitchen. Contact us to ask about availability, gift boxes and pricing.</p>
-      <div class="ma"><button class="btn solid" id="modalEnquire">Enquire now</button><button class="btn" id="modalBack">Keep browsing</button></div>
+      <p>Handcrafted in our kitchen. Order in a moment on WhatsApp, or call us about gift boxes, availability and pricing.</p>
+      <div class="ma"><button class="btn solid" id="modalEnquire">Order on WhatsApp</button><a class="btn" id="modalCall" href="tel:+917019743880">Call the Store</a></div>
     </div>
   </div>
 </div>
@@ -318,7 +320,8 @@ footer p{font-size:12px;letter-spacing:2px;color:var(--mute);margin:0}
 /* ===== CONFIGURATION ===== */
 const API_KEY = "AIzaSyDCT3dem5j0k83at1IUI-Qz03ibFP1shQE"; // restrict this key to your website in Google Cloud Console
 const FOLDER_ID = "1oCXMwucTRQZKzoEoGlYUVJ3thkxdlP57";
-const WHATSAPP_NUMBER = ""; // e.g. "919876543210"
+const WHATSAPP_NUMBER = "917019743880"; // country code + number
+const STORE_PHONE = "+917019743880";
 
 const CATALOG_FOLDERS = {
   "gift-souvenir": "1FVsUWaW0JHmM6hW5YQwS2g-efzv1OzUH",
@@ -491,14 +494,13 @@ window.addEventListener("load", async () => {
   }
   function closeProduct() { productModal.classList.remove("show"); productModal.setAttribute("aria-hidden", "true"); }
   $("#modalClose").addEventListener("click", closeProduct);
-  $("#modalBack").addEventListener("click", closeProduct);
   productModal.addEventListener("click", e => { if (e.target === productModal) closeProduct(); });
   $("#modalEnquire").addEventListener("click", () => {
-    if (WHATSAPP_NUMBER && currentProduct) {
-      const msg = encodeURIComponent(`Hello, I would like to enquire about "${currentProduct.name}" (${currentProduct.categoryLabel}).`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
-    } else closeProduct();
+    if (!currentProduct) return;
+    const msg = `Hello, I would like to order "${currentProduct.name}" (${currentProduct.categoryLabel}).\nPhoto: https://drive.google.com/file/d/${currentProduct.id}/view`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
+  $("#modalCall").setAttribute("href", "tel:" + STORE_PHONE);
 
   /* ---------- Navigation ---------- */
   const map = { top: "catTop", collection: "catCollection", promise: "catPromise", contact: "catContact" };
