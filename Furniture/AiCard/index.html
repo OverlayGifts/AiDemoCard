@@ -215,6 +215,7 @@ footer .logo{font-size:26px}
 .chip .count{font-weight:400}
 .fl a{font-weight:500;font-size:12px;letter-spacing:.16em}
 @media(min-width:768px){.nm{font-size:14px}}
+#catCollection{padding-top:14px}
 </style>
 </head>
 <body>
@@ -247,26 +248,9 @@ footer .logo{font-size:26px}
     <div class="msearch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input type="search" id="searchInputMobile" placeholder="Search the collection" autocomplete="off" aria-label="Search"></div>
   </header>
 
-  <section class="hero" id="catTop">
-    <div class="wrap">
-      <div class="orn"><b></b></div>
-      <div class="tag">Handcrafted chocolate, served in the finest tradition</div>
-      <h1 class="gilt">The Maison Collection</h1>
-      <p>Gift boxes and souvenirs, classic homemade favourites, gourmet flavours, nut and dry-fruit creations, and our most luxurious pieces. Every selection is updated live.</p>
-      <div class="cta">
-        <button class="btn solid" id="heroBrowse">Explore the Collection</button>
-        <button class="btn" id="heroLuxury">Luxury Selection</button>
-      </div>
-      <div class="stats">
-        <div class="stat"><b id="statTotal">—</b><span>Creations</span></div>
-        <div class="stat"><b>5</b><span>Salons</span></div>
-        <div class="stat"><b>AR</b><span>Live view</span></div>
-      </div>
-    </div>
-  </section>
+  <div id="catTop"></div>
 
   <section id="catCollection">
-    <div class="wrap sec-title"><div class="orn"><b></b></div><h2>Choose your salon</h2></div>
     <div class="toolbar"><div class="wrap tb">
       <div class="tabs" id="categoryTabs">
         <button class="chip active" data-cat="all">All<span class="count" id="cnt-all"></span></button>
@@ -444,7 +428,6 @@ window.addEventListener("load", async () => {
     const c = { all: CATALOG_ITEMS.length, "gift-souvenir": 0, "classic-homemade": 0, "flavoured-gourmet": 0, "nuts-dry-fruit": 0, "premium-luxury": 0 };
     CATALOG_ITEMS.forEach(i => { if (c[i.category] !== undefined) c[i.category]++; });
     Object.entries(c).forEach(([k, v]) => { const el = $("#cnt-" + k); if (el) el.textContent = v; });
-    $("#statTotal").textContent = c.all;
   }
   function getVisible() {
     let l = activeCat === "all" ? [...CATALOG_ITEMS] : CATALOG_ITEMS.filter(i => i.category === activeCat);
@@ -530,8 +513,6 @@ window.addEventListener("load", async () => {
     a.dataset.scroll === "top" ? catalogSheet.scrollTo({ top: 0, behavior: "smooth" }) : scrollToSection(map[a.dataset.scroll]);
   }));
   document.querySelectorAll("[data-cat-link]").forEach(a => a.addEventListener("click", () => setCategory(a.dataset.catLink, true)));
-  $("#heroBrowse").addEventListener("click", () => scrollToSection("catCollection"));
-  $("#heroLuxury").addEventListener("click", () => setCategory("premium-luxury", true));
   tabs.forEach(c => c.addEventListener("click", () => setCategory(c.dataset.cat, false)));
 
   function onSearch(v) { searchTerm = v.trim(); searchInput.value = v; searchInputMobile.value = v; renderCatalog(); }
