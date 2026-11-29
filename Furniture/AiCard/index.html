@@ -175,10 +175,12 @@ footer p{font-size:12px;letter-spacing:2px;color:var(--mute);margin:0}
 #productModal.show{opacity:1;pointer-events:auto}
 .mc{position:relative;width:100%;max-width:920px;max-height:92dvh;overflow-y:auto;display:grid;background:linear-gradient(180deg,var(--cocoa2),var(--cocoa));border:1px solid var(--gold);box-shadow:0 0 0 6px var(--cocoa),0 0 0 7px var(--line),0 40px 90px rgba(0,0,0,.7);transform:translateY(30px) scale(.97);transition:transform .6s cubic-bezier(.22,1,.36,1)}
 #productModal.show .mc{transform:none}
-.mi{aspect-ratio:1;background:var(--cocoa2)}.mi img{width:100%;height:100%;object-fit:cover;display:block}
-.mf{padding:34px 28px 38px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;align-items:center}
+.mi{position:relative;height:44dvh;min-height:240px;overflow:hidden;background:var(--cocoa2)}
+.mi::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(26px) brightness(.45)}
+.mi img{position:relative;width:100%;height:100%;object-fit:contain;display:block;padding:14px}
+.mf{padding:26px 22px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;align-items:center}
 .mf .c{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-.mf h2{margin:0;font-family:var(--serif);font-weight:300;font-size:42px;line-height:1.05;text-transform:capitalize}
+.mf h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(30px,8vw,42px);line-height:1.05;text-transform:capitalize}
 .mf p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.65;color:var(--mute);max-width:360px}
 .ma{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .ma .btn{display:inline-block;text-decoration:none;text-align:center}
@@ -195,7 +197,7 @@ footer p{font-size:12px;letter-spacing:2px;color:var(--mute);margin:0}
   .grid{grid-template-columns:repeat(3,1fr);gap:44px 28px}
   .pg{grid-template-columns:repeat(3,1fr)}
   .hero{padding:110px 0 84px}
-  .mc{grid-template-columns:1fr 1fr}.mi{aspect-ratio:auto;min-height:520px}.mf{padding:48px 40px}
+  .mc{grid-template-columns:1fr 1fr}.mi{height:auto;min-height:520px}.mf{padding:48px 40px}
 }
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.card{opacity:1}}
@@ -488,7 +490,7 @@ window.addEventListener("load", async () => {
   /* ---------- Modal ---------- */
   function openProduct(item) {
     currentProduct = item;
-    $("#modalImg").src = item.imgLarge; $("#modalImg").alt = item.name;
+    $("#modalImg").src = item.imgLarge; $(".mi").style.setProperty("--bg", `url("${item.img}")`); $("#modalImg").alt = item.name;
     $("#modalName").textContent = item.name; $("#modalCat").textContent = item.categoryLabel;
     productModal.classList.add("show"); productModal.setAttribute("aria-hidden", "false");
   }
