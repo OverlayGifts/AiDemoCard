@@ -363,6 +363,13 @@ async function getLatestVideoId() {
   } catch (e) { console.error("Drive Fetch Error:", e); return null; }
 }
 
+/* Removes the file extension and the long upload-time number (e.g. "Sai 1795945011970" -> "Sai") */
+function cleanName(raw) {
+  const base = raw.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim();
+  const cleaned = base.replace(/\s*\d{9,}\s*$/, "").replace(/^\d{9,}\s*/, "").trim();
+  return cleaned || base;
+}
+
 async function fetchDriveCatalog() {
   const items = [];
   await Promise.all(Object.entries(CATALOG_FOLDERS).map(async ([slug, folderId]) => {
@@ -371,7 +378,7 @@ async function fetchDriveCatalog() {
       const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=30&key=${API_KEY}`;
       const data = await (await fetch(url)).json();
       (data.files || []).forEach(f => items.push({
-        id: f.id, name: f.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+        id: f.id, name: cleanName(f.name),
         category: slug, categoryLabel: CATEGORY_LABELS[slug] || slug,
         img: `https://drive.google.com/thumbnail?id=${f.id}&sz=w800`,
         imgLarge: `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600`
