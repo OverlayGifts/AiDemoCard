@@ -217,6 +217,15 @@ footer .logo{font-size:26px}
 @media(min-width:768px){.nm{font-size:14px}}
 #catCollection{padding-top:14px}
 .result b{display:block;font-family:var(--sans);font-style:normal;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:6px}
+
+/* ===== Products stacked one below another (no side swiping) ===== */
+.grid,.rail{display:grid;grid-template-columns:1fr;gap:34px 14px}
+.rail{overflow:visible;scroll-snap-type:none;margin:0;padding:0 0 8px;touch-action:auto}
+.rail .card{flex:none;width:100%}
+.grid .card,.rail .card{max-width:340px;width:100%;margin-inline:auto}
+.arrows{display:none!important}
+@media(min-width:768px){.grid,.rail{grid-template-columns:repeat(3,1fr);gap:44px 28px}.grid .card,.rail .card{max-width:none}}
+@media(min-width:1100px){.grid,.rail{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
