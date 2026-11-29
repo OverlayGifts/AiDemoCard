@@ -241,7 +241,7 @@ footer .logo{font-size:26px}
 <div id="scanHint"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="line"></div><p>Present your drive card</p></div>
 
 <button class="pill" id="openCatalogBtn">The Collection</button>
-<div class="video-panel" id="videoControls"><button class="pill" id="toggleButton">▶ Play Film</button></div>
+<div class="video-panel" id="videoControls"><button class="pill" id="toggleButton">▶ Play Video</button></div>
 
 <div id="catalogStage">
 <div id="catalogSheet">
@@ -582,7 +582,7 @@ window.addEventListener("load", async () => {
     if (transitioning) return;
     transitioning = true;
     if (!videoEl.paused) videoEl.pause();
-    isPlaying = false; toggleButton.textContent = "▶ Play Film";
+    isPlaying = false; toggleButton.textContent = "▶ Play Video";
     document.body.classList.add("catalog-open");
     catalogSheet.classList.add("open");
     catalogSheet.scrollTop = 0;
@@ -631,7 +631,7 @@ window.addEventListener("load", async () => {
         videoEl.load();
       }
     }
-    isPlaying = false; toggleButton.textContent = "▶ Play Film";
+    isPlaying = false; toggleButton.textContent = "▶ Play Video";
     showPlane(true);
   });
   target.addEventListener("targetLost", () => {
@@ -639,7 +639,7 @@ window.addEventListener("load", async () => {
     closeCatalog();
     if (!videoEl.paused) videoEl.pause();
     showPlane(false);
-    isPlaying = false; toggleButton.textContent = "▶ Play Film";
+    isPlaying = false; toggleButton.textContent = "▶ Play Video";
   });
 
   /* ---------- Play / pause ---------- */
@@ -647,9 +647,9 @@ window.addEventListener("load", async () => {
     try {
       if (!isPlaying) {
         videoEl.muted = false; await videoEl.play();
-        toggleButton.textContent = "⏸ Pause Film"; isPlaying = true; showPlane(true);
+        toggleButton.textContent = "⏸ Pause Video"; isPlaying = true; showPlane(true);
       } else {
-        videoEl.pause(); toggleButton.textContent = "▶ Play Film"; isPlaying = false;
+        videoEl.pause(); toggleButton.textContent = "▶ Play Video"; isPlaying = false;
       }
     } catch (err) { console.error("Playback error:", err); }
   });
