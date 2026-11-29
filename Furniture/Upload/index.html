@@ -174,7 +174,7 @@ async function load() {
   setStatus("Loading products…");
   try {
     const data = await call(view === "live" ? "listProducts" : "listRemoved");
-    items = data.items; setStatus("");
+    items = data.items || []; setStatus("");
   } catch (err) { items = []; setStatus(err.message, true); }
   busy = false; loadBtn.disabled = false; render();
 }
@@ -253,18 +253,21 @@ function shrink(file) {
 }
 upGo.addEventListener("click", async () => {
   const name = $("#upName").value.trim(), category = $("#category").value;
+  if (!$("#pin").value) return setStatus("Please enter your manager PIN first.", true);
   if (!category) return setStatus("Please choose a category first.", true);
   if (!name) return setStatus("Please enter the product name.", true);
   if (!upSel.length) return setStatus("Please choose at least one image.", true);
   upGo.disabled = true;
   try {
+    setStatus("Checking PIN…");
+    await call("checkPin");
     for (let i = 0; i < upSel.length; i++) {
       setStatus(`Uploading ${i + 1} of ${upSel.length}…`);
       const data = await shrink(upSel[i]);
       const ext = data.startsWith("data:image/jpeg") ? ".jpg" : ((upSel[i].name.match(/\.[a-zA-Z0-9]+$/) || [".jpg"])[0]);
       const res = await fetch(API_URL, {
         method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "uploadProductImage", category, productName: name, fileName: name + ext, mimeType: data.slice(5, data.indexOf(";")), data })
+        body: JSON.stringify({ action: "uploadProductImage", pin: $("#pin").value, category, productName: name, fileName: name + ext, mimeType: data.slice(5, data.indexOf(";")), data })
       });
       const out = await res.json();
       if (!out.success) throw new Error(out.error || "Upload failed");
@@ -338,11 +341,14 @@ function compressVideo(file, onPct) {
 }
 
 vGo.addEventListener("click", async () => {
+  if (!$("#pin").value) return setV("Please enter your manager PIN first (at the top of the page).", true);
   if (!vSel) return setV("Please choose an AR video first.", true);
   const compress = $("#vCompress").checked;
   if (!compress && vSel.size > 30 * 1048576) return setV("This file is over 30 MB. Please tick the compress option, or use a smaller video.", true);
   vGo.disabled = true;
   try {
+    setV("Checking PIN…");
+    await call("checkPin");
     let blob = vSel, name = vSel.name;
     if (compress) {
       setV("Compressing… keep this page open (0%)");
@@ -355,7 +361,7 @@ vGo.addEventListener("click", async () => {
     const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(new Blob([blob], { type: (blob.type || vSel.type || "video/webm").split(";")[0] })); });
     const resp = await fetch(API_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "uploadARVideo", fileName: name, mimeType: (blob.type || vSel.type || "video/webm").split(";")[0], data })
+      body: JSON.stringify({ action: "uploadARVideo", pin: $("#pin").value, fileName: name, mimeType: (blob.type || vSel.type || "video/webm").split(";")[0], data })
     });
     const out = await resp.json();
     if (!out.success) throw new Error(out.error || "Upload failed");
